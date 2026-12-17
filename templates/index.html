@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171a1d">
+    <title>VELOCITY | Premium Mobility Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">V</div>
+            <div class="brand-copy">
+                <h2>VELOCITY</h2>
+                <span>MOBILITY MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <span class="nav-icon">▦</span><span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-link" data-page="vehicles">
+                <span class="nav-icon">◈</span><span>Fleet Management</span>
+            </a>
+            <a href="#" class="nav-link" data-page="customers">
+                <span class="nav-icon">♙</span><span>Customers</span>
+            </a>
+            <a href="#" class="nav-link" data-page="bookings">
+                <span class="nav-icon">▤</span><span>Bookings</span>
+            </a>
+            <a href="#" class="nav-link" data-page="rentals">
+                <span class="nav-icon">₹</span><span>Rentals & Payments</span>
+            </a>
+            <a href="#" class="nav-link" data-page="analytics">
+                <span class="nav-icon">▥</span><span>Analytics</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-status">
+                <span class="status-indicator"></span>
+                <div>
+                    <strong>System operational</strong>
+                    <small>All services running</small>
+                </div>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">V</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Fleet Manager</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-heading">
+                <span class="eyebrow" id="breadcrumbText">VELOCITY / MANAGEMENT</span>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="topbar-actions">
+                <div class="system-pill">
+                    <span class="status-indicator"></span> Live system
+                </div>
+                <div class="topbar-date" id="currentDate"></div>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboardPage" class="page-section active">
+
+            <div class="dashboard-banner">
+                <div class="banner-content">
+                    <span class="banner-label">YOUR FLEET. YOUR BUSINESS.</span>
+                    <h2>Every journey starts<br>with better management.</h2>
+                    <p>Manage vehicles, customers, bookings and rental performance from one connected workspace.</p>
+                    <button type="button" class="primary-btn" data-page="vehicles">
+                        Explore fleet <span>→</span>
+                    </button>
+                </div>
+                <div class="banner-decoration">
+                    <div class="banner-orbit orbit-one"></div>
+                    <div class="banner-orbit orbit-two"></div>
+                    <div class="banner-orbit orbit-three"></div>
+                    <div class="banner-symbol">V</div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">OVERVIEW</span>
+                    <h2>Business at a glance</h2>
+                </div>
+                <span class="section-note">Live database summary</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Total vehicles</span>
+                        <span class="stat-icon orange">◈</span>
+                    </div>
+                    <h3 id="totalVehicles">0</h3>
+                    <span class="stat-foot">Registered fleet</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Total customers</span>
+                        <span class="stat-icon blue">♙</span>
+                    </div>
+                    <h3 id="totalCustomers">0</h3>
+                    <span class="stat-foot">Registered customers</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Total bookings</span>
+                        <span class="stat-icon green">▤</span>
+                    </div>
+                    <h3 id="totalBookings">0</h3>
+                    <span class="stat-foot">All booking records</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Revenue collected</span>
+                        <span class="stat-icon purple">₹</span>
+                    </div>
+                    <h3 id="totalRevenue">₹0</h3>
+                    <span class="stat-foot">Paid rentals</span>
+                </div>
+            </div>
+
+            <div class="dashboard-panels">
+                <div class="panel table-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">FLEET SNAPSHOT</span>
+                            <h3>Vehicle availability</h3>
+                        </div>
+                        <a href="#" class="text-link" data-page="vehicles">View fleet →</a>
+                    </div>
+
+                    <div class="fleet-summary">
+                        <div class="fleet-summary-item">
+                            <span class="fleet-dot available"></span>
+                            <div><strong id="dashboardAvailable">0</strong><small>Available</small></div>
+                        </div>
+                        <div class="fleet-summary-item">
+                            <span class="fleet-dot rented"></span>
+                            <div><strong id="dashboardRented">0</strong><small>Rented</small></div>
+                        </div>
+                        <div class="fleet-summary-item">
+                            <span class="fleet-dot maintenance"></span>
+                            <div><strong id="dashboardMaintenance">0</strong><small>Maintenance</small></div>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Vehicle</th><th>Category</th><th>Price / day</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="fleetPreview">
+                                <tr><td colspan="4" class="empty-state">Loading fleet...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel table-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">LATEST ACTIVITY</span>
+                            <h3>Recent bookings</h3>
+                        </div>
+                        <a href="#" class="text-link" data-page="bookings">View all →</a>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Customer</th><th>Vehicle</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="recentBookings">
+                                <tr><td colspan="3" class="empty-state">Loading bookings...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- VEHICLES -->
+        <section id="vehiclesPage" class="page-section">
+            <div class="page-intro">
+                <div>
+                    <span class="eyebrow">FLEET OPERATIONS</span>
+                    <h2>Manage your fleet</h2>
+                    <p>Maintain your two-wheeler and four-wheeler inventory.</p>
+                </div>
+                <button type="button" class="primary-btn" id="addVehicleBtn">+ Add vehicle</button>
+            </div>
+
+            <div class="fleet-summary-grid">
+                <div class="summary-card"><span>Total fleet</span><strong id="fleetTotal">0</strong></div>
+                <div class="summary-card"><span>Two-wheelers</span><strong id="fleetTwoWheelers">0</strong></div>
+                <div class="summary-card"><span>Four-wheelers</span><strong id="fleetFourWheelers">0</strong></div>
+                <div class="summary-card"><span>Available</span><strong id="fleetAvailable">0</strong></div>
+                <div class="summary-card"><span>Rented</span><strong id="fleetRented">0</strong></div>
+                <div class="summary-card"><span>Maintenance</span><strong id="fleetMaintenance">0</strong></div>
+            </div>
+
+            <div class="panel table-panel">
+                <div class="toolbar">
+                    <div>
+                        <h3>Vehicle inventory</h3>
+                        <span class="section-note" id="vehicleCount">All vehicles</span>
+                    </div>
+                    <div class="toolbar-controls">
+                        <input type="text" id="vehicleSearch" placeholder="Search vehicles...">
+                        <select id="vehicleCategoryFilter">
+                            <option value="">All categories</option>
+                            <option value="Two-Wheeler">Two-Wheeler</option>
+                            <option value="Four-Wheeler">Four-Wheeler</option>
+                        </select>
+                        <select id="availabilityFilter">
+                            <option value="">All availability</option>
+                            <option value="Available">Available</option>
+                            <option value="Rented">Rented</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Vehicle</th><th>Registration</th><th>Category</th>
+                                <th>Type</th><th>Price / day</th><th>Availability</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vehicleTableBody">
+                            <tr><td colspan="7" class="empty-state">Loading vehicles...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CUSTOMERS -->
+        <section id="customersPage" class="page-section">
+            <div class="page-intro">
+                <div>
+                    <span class="eyebrow">CUSTOMER RELATIONSHIPS</span>
+                    <h2>Customer directory</h2>
+                    <p>Manage customer profiles and rental information.</p>
+                </div>
+                <button type="button" class="primary-btn" id="addCustomerBtn">+ Add customer</button>
+            </div>
+
+            <div class="customer-summary-grid">
+                <div class="summary-card"><span>Total customers</span><strong id="customerTotal">0</strong></div>
+                <div class="summary-card"><span>Registered profiles</span><strong id="customerRegistered">0</strong></div>
+            </div>
+
+            <div class="panel table-panel">
+                <div class="toolbar">
+                    <div>
+                        <h3>Customer records</h3>
+                        <span class="section-note" id="customerCount">Registered customers</span>
+                    </div>
+                    <div class="toolbar-controls">
+                        <input type="text" id="customerSearch" placeholder="Search customers...">
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>Customer</th><th>Phone</th><th>Email</th><th>License number</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="customerTableBody">
+                            <tr><td colspan="5" class="empty-state">Loading customers...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- BOOKINGS -->
+        <section id="bookingsPage" class="page-section">
+            <div class="page-intro">
+                <div>
+                    <span class="eyebrow">RESERVATION MANAGEMENT</span>
+                    <h2>Bookings</h2>
+                    <p>Track reservations, rental periods and booking status.</p>
+                </div>
+                <button type="button" class="primary-btn" id="addBookingBtn">+ Create booking</button>
+            </div>
+
+            <div class="booking-summary-grid">
+                <div class="summary-card"><span>Total bookings</span><strong id="bookingTotal">0</strong></div>
+                <div class="summary-card"><span>Pending</span><strong id="bookingPending">0</strong></div>
+                <div class="summary-card"><span>Confirmed</span><strong id="bookingConfirmed">0</strong></div>
+                <div class="summary-card"><span>Completed</span><strong id="bookingCompleted">0</strong></div>
+                <div class="summary-card"><span>Cancelled</span><strong id="bookingCancelled">0</strong></div>
+            </div>
+
+            <div class="panel table-panel">
+                <div class="toolbar">
+                    <div>
+                        <h3>Booking records</h3>
+                        <span class="section-note" id="bookingCount">Reservation history</span>
+                    </div>
+                    <div class="toolbar-controls">
+                        <input type="text" id="bookingSearch" placeholder="Search bookings...">
+                        <select id="bookingStatusFilter">
+                            <option value="">All statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th><th>Customer</th><th>Vehicle</th>
+                                <th>Pickup</th><th>Return</th><th>Amount</th><th>Status</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingTableBody">
+                            <tr><td colspan="8" class="empty-state">Loading bookings...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- RENTALS -->
+        <section id="rentalsPage" class="page-section">
+            <div class="page-intro">
+                <div>
+                    <span class="eyebrow">REVENUE & TRANSACTIONS</span>
+                    <h2>Rentals & payments</h2>
+                    <p>Monitor rental charges, additional costs and payment status.</p>
+                </div>
+                <button type="button" class="primary-btn" id="addRentalBtn">+ Create rental</button>
+            </div>
+
+            <div class="section-heading">
+                <div><span class="eyebrow">ALL VEHICLES</span><h3>Rental performance</h3></div>
+            </div>
+
+            <div class="rental-summary">
+                <div class="summary-card"><span>Total rentals</span><strong id="rentalTotal">0</strong></div>
+                <div class="summary-card"><span>Paid rentals</span><strong id="rentalPaid">0</strong></div>
+                <div class="summary-card"><span>Pending payments</span><strong id="rentalPending">0</strong></div>
+                <div class="summary-card"><span>Revenue collected</span><strong id="rentalRevenue">₹0</strong></div>
+            </div>
+
+            <div class="rental-category-grid">
+                <div class="panel rental-category-panel">
+                    <div class="panel-heading">
+                        <div><span class="eyebrow">TWO-WHEELER FLEET</span><h3>Two-wheeler rentals</h3></div>
+                        <span class="category-badge two-wheeler">2W</span>
+                    </div>
+                    <div class="category-rental-stats">
+                        <div><span>Total rentals</span><strong id="twoWheelerRentalTotal">0</strong></div>
+                        <div><span>Paid</span><strong id="twoWheelerRentalPaid">0</strong></div>
+                        <div><span>Pending</span><strong id="twoWheelerRentalPending">0</strong></div>
+                        <div><span>Revenue</span><strong id="twoWheelerRentalRevenue">₹0</strong></div>
+                    </div>
+                </div>
+
+                <div class="panel rental-category-panel">
+                    <div class="panel-heading">
+                        <div><span class="eyebrow">FOUR-WHEELER FLEET</span><h3>Four-wheeler rentals</h3></div>
+                        <span class="category-badge four-wheeler">4W</span>
+                    </div>
+                    <div class="category-rental-stats">
+                        <div><span>Total rentals</span><strong id="fourWheelerRentalTotal">0</strong></div>
+                        <div><span>Paid</span><strong id="fourWheelerRentalPaid">0</strong></div>
+                        <div><span>Pending</span><strong id="fourWheelerRentalPending">0</strong></div>
+                        <div><span>Revenue</span><strong id="fourWheelerRentalRevenue">₹0</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel table-panel">
+                <div class="toolbar">
+                    <div>
+                        <h3>Rental transactions</h3>
+                        <span class="section-note" id="rentalCount">Rental and payment records</span>
+                    </div>
+                    <div class="toolbar-controls">
+                        <input type="text" id="rentalSearch" placeholder="Search rentals...">
+                        <select id="rentalCategoryFilter">
+                            <option value="">All categories</option>
+                            <option value="Two-Wheeler">Two-Wheeler</option>
+                            <option value="Four-Wheeler">Four-Wheeler</option>
+                        </select>
+                        <select id="rentalPaymentFilter">
+                            <option value="">All payments</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rental ID</th><th>Customer</th><th>Vehicle</th><th>Category</th>
+                                <th>Days</th><th>Base amount</th><th>Extra charges</th>
+                                <th>Total charge</th><th>Payment</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rentalTableBody">
+                            <tr><td colspan="10" class="empty-state">Loading rentals...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section id="analyticsPage" class="page-section">
+            <div class="page-intro">
+                <div>
+                    <span class="eyebrow">BUSINESS INTELLIGENCE</span>
+                    <h2>Analytics & insights</h2>
+                    <p>Understand fleet performance and revenue trends.</p>
+                </div>
+                <button type="button" class="secondary-btn" id="refreshAnalyticsBtn">↻ Refresh analytics</button>
+            </div>
+
+            <div class="analytics-update">
+                <span class="status-indicator"></span>
+                <span>Last updated:</span>
+                <strong id="analyticsLastUpdated">Not refreshed yet</strong>
+            </div>
+
+            <div class="section-heading">
+                <div><span class="eyebrow">BUSINESS OVERVIEW</span><h3>Overall performance</h3></div>
+            </div>
+
+            <div class="analytics-stats">
+                <div class="stat-card"><span class="stat-label">Total vehicles</span><h3 id="analyticsVehicles">0</h3></div>
+                <div class="stat-card"><span class="stat-label">Total customers</span><h3 id="analyticsCustomers">0</h3></div>
+                <div class="stat-card"><span class="stat-label">Total bookings</span><h3 id="analyticsBookings">0</h3></div>
+                <div class="stat-card"><span class="stat-label">Revenue collected</span><h3 id="analyticsRevenue">₹0</h3></div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="panel chart-panel">
+                    <div class="panel-heading"><div><span class="eyebrow">REVENUE</span><h3>Monthly revenue trend</h3></div></div>
+                    <div class="chart-container"><canvas id="monthlyRevenueChart"></canvas></div>
+                </div>
+                <div class="panel chart-panel">
+                    <div class="panel-heading"><div><span class="eyebrow">FLEET STATUS</span><h3>Vehicle availability</h3></div></div>
+                    <div class="chart-container"><canvas id="fleetAnalyticsChart"></canvas></div>
+                </div>
+                <div class="panel chart-panel">
+                    <div class="panel-heading"><div><span class="eyebrow">RESERVATIONS</span><h3>Booking status breakdown</h3></div></div>
+                    <div class="chart-container"><canvas id="bookingAnalyticsChart"></canvas></div>
+                </div>
+                <div class="panel chart-panel">
+                    <div class="panel-heading"><div><span class="eyebrow">POPULARITY</span><h3>Top rented vehicles</h3></div></div>
+                    <div class="chart-container"><canvas id="topVehiclesAnalytics"></canvas></div>
+                </div>
+            </div>
+
+            <div class="category-analytics-section">
+                <div class="section-heading">
+                    <div><span class="eyebrow">TWO-WHEELER DIVISION</span><h3>Two-wheeler analytics</h3></div>
+                    <span class="category-badge two-wheeler">2W FLEET</span>
+                </div>
+
+                <div class="analytics-category-grid">
+                    <div class="stat-card"><span class="stat-label">Vehicles</span><h3 id="twoWheelerAnalyticsVehicles">0</h3></div>
+                    <div class="stat-card"><span class="stat-label">Bookings</span><h3 id="twoWheelerAnalyticsBookings">0</h3></div>
+                    <div class="stat-card"><span class="stat-label">Rentals</span><h3 id="twoWheelerAnalyticsRentals">0</h3></div>
+                    <div class="stat-card"><span class="stat-label">Available</span><h3 id="twoWheelerAnalyticsAvailable">0</h3></div>
+                    <div class="stat-card"><span class="stat-label">Revenue</span><h3 id="twoWheelerAnalyticsRevenue">₹0</h3></div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="panel insight-panel">
+                        <span class="eyebrow">MOST POPULAR</span>
+                        <h3>Top two-wheeler</h3>
+                        <strong id="twoWheelerTopVehicle">—</strong>
+                    </div>
+                    <div class="panel chart-panel">
+                        <div class="panel-heading"><div><span class="eyebrow">REVENUE</span><h3>Two-wheeler monthly revenue</h3></div></div>
+                        <div class="chart-container"><canvas id="twoWheelerMonthlyRevenue"></canvas></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-analytics-section">
+                <div class="section-heading">
+                    <div><span class="eyebrow">FOUR-WHEELER DIVISION</span><h3>Four-wheeler analytics</h3></div>
+                    <span class="category-badge four-wheeler">4W FLEET</span>
+                </div>
+
+                <div class="analytics-category-grid">
+                    <div class="stat-card"><span class="stat-label">Vehicles</span><h3 id="fourWheelerAnalyticsVehicles">0</h3></div>
+                    <div class="stat-card"><span class="stat-label">Bookings</span><h3 id="fourWheelerAnalyticsBookings">0</h3></div>
+                    <div class="stat-card"><span class="stat-label">Rentals</span><h3 id="fourWheelerAnalyticsRentals">0</h3></div>
+                    <div class="stat-card"><span class="stat-label">Available</span><h3 id="fourWheelerAnalyticsAvailable">0</h3></div>
+                    <div class="stat-card"><span class="stat-label">Revenue</span><h3 id="fourWheelerAnalyticsRevenue">₹0</h3></div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="panel insight-panel">
+                        <span class="eyebrow">MOST POPULAR</span>
+                        <h3>Top four-wheeler</h3>
+                        <strong id="fourWheelerTopVehicle">—</strong>
+                    </div>
+                    <div class="panel chart-panel">
+                        <div class="panel-heading"><div><span class="eyebrow">REVENUE</span><h3>Four-wheeler monthly revenue</h3></div></div>
+                        <div class="chart-container"><canvas id="fourWheelerMonthlyRevenue"></canvas></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-analytics-section">
+                <div class="section-heading">
+                    <div><span class="eyebrow">FLEET COMPARISON</span><h3>Two-wheeler vs four-wheeler</h3></div>
+                </div>
+                <div class="panel chart-panel">
+                    <div class="panel-heading"><div><span class="eyebrow">COMPARATIVE PERFORMANCE</span><h3>Category performance comparison</h3></div></div>
+                    <div class="chart-container large-chart"><canvas id="categoryComparisonChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+
+        <footer class="main-footer">
+            <span>© 2026 VELOCITY Mobility Management</span>
+            <span>Designed for smarter fleet operations.</span>
+        </footer>
+
+    </main>
+</div>
+
+
+<!-- VEHICLE MODAL -->
+<div class="modal-overlay" id="vehicleModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div><span class="eyebrow">FLEET MANAGEMENT</span><h2 id="vehicleModalTitle">Add vehicle</h2></div>
+            <button type="button" class="modal-close" id="closeVehicleModal">×</button>
+        </div>
+
+        <form id="vehicleForm">
+            <input type="hidden" id="vehicleId">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="vehicleName">Vehicle name</label>
+                    <input type="text" id="vehicleName" required>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleBrand">Brand</label>
+                    <input type="text" id="vehicleBrand" required>
+                </div>
+                <div class="form-group">
+                    <label for="registrationNumber">Registration number</label>
+                    <input type="text" id="registrationNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleCategory">Vehicle category</label>
+                    <select id="vehicleCategory" required>
+                        <option value="Four-Wheeler">Four-Wheeler</option>
+                        <option value="Two-Wheeler">Two-Wheeler</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleType">Vehicle type</label>
+                    <input type="text" id="vehicleType" placeholder="SUV, Sedan, Scooter, Bike..." required>
+                </div>
+                <div class="form-group">
+                    <label for="pricePerDay">Price per day (₹)</label>
+                    <input type="number" id="pricePerDay" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleAvailability">Availability</label>
+                    <select id="vehicleAvailability" required>
+                        <option value="Available">Available</option>
+                        <option value="Rented">Rented</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleImage">Vehicle image URL</label>
+                    <input type="url" id="vehicleImage" placeholder="https://...">
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelVehicleModal">Cancel</button>
+                <button type="submit" class="primary-btn">Save vehicle</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- CUSTOMER MODAL -->
+<div class="modal-overlay" id="customerModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div><span class="eyebrow">CUSTOMER MANAGEMENT</span><h2 id="customerModalTitle">Add customer</h2></div>
+            <button type="button" class="modal-close" id="closeCustomerModal">×</button>
+        </div>
+
+        <form id="customerForm">
+            <input type="hidden" id="customerId">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="customerName">Full name</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Phone number</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email address</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerLicense">License number</label>
+                    <input type="text" id="customerLicense" required>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelCustomerModal">Cancel</button>
+                <button type="submit" class="primary-btn">Save customer</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div><span class="eyebrow">RESERVATION MANAGEMENT</span><h2 id="bookingModalTitle">Create booking</h2></div>
+            <button type="button" class="modal-close" id="closeBookingModal">×</button>
+        </div>
+
+        <form id="bookingForm">
+            <input type="hidden" id="bookingId">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="bookingCustomer">Customer</label>
+                    <select id="bookingCustomer" required>
+                        <option value="">Select customer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookingVehicle">Vehicle</label>
+                    <select id="bookingVehicle" required>
+                        <option value="">Select vehicle</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookingPickupDate">Pickup date</label>
+                    <input type="date" id="bookingPickupDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookingReturnDate">Return date</label>
+                    <input type="date" id="bookingReturnDate" required>
+                </div>
+            </div>
+
+            <div class="booking-estimate">
+                <div><span>Rental duration</span><strong id="bookingDays">—</strong></div>
+                <div><span>Estimated amount</span><strong id="bookingEstimate">₹0</strong></div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelBookingModal">Cancel</button>
+                <button type="submit" class="primary-btn">Create booking</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- RENTAL MODAL -->
+<div class="modal-overlay" id="rentalModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div><span class="eyebrow">RENTAL MANAGEMENT</span><h2 id="rentalModalTitle">Create rental</h2></div>
+            <button type="button" class="modal-close" id="closeRentalModal">×</button>
+        </div>
+
+        <form id="rentalForm">
+            <input type="hidden" id="rentalId">
+
+            <div class="form-group">
+                <label for="rentalMode">Rental mode</label>
+                <select id="rentalMode">
+                    <option value="booking">From confirmed booking</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="rentalBooking">Confirmed booking</label>
+                <select id="rentalBooking" required>
+                    <option value="">Select confirmed booking</option>
+                </select>
+            </div>
+
+            <div id="rentalBookingInfo" class="rental-booking-info">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="rentalCustomer">Customer</label>
+                        <input type="text" id="rentalCustomer" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="rentalVehicle">Vehicle</label>
+                        <input type="text" id="rentalVehicle" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="rentalPickup">Pickup date</label>
+                        <input type="text" id="rentalPickup" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="rentalReturn">Return date</label>
+                        <input type="text" id="rentalReturn" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="rentalDays">Rental days</label>
+                        <input type="text" id="rentalDays" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="rentalRate">Price per day</label>
+                        <input type="text" id="rentalRate" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="rentalAdditionalCharges">Additional charges (₹)</label>
+                <input type="number" id="rentalAdditionalCharges" min="0" value="0">
+            </div>
+
+            <div class="rental-estimate">
+                <div><span>Base amount</span><strong id="rentalBaseAmount">₹0</strong></div>
+                <div><span>Estimated total</span><strong id="rentalTotalEstimate">₹0</strong></div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelRentalModal">Cancel</button>
+                <button type="submit" class="primary-btn" id="rentalSubmitBtn">Create rental</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+
+</body>
+</html>
