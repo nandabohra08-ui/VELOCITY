@@ -1042,6 +1042,10 @@ async function loadBookings() {
     }
 }
 
+// ============================================================
+// BOOKING SUMMARY - ALL STATUS COUNTERS
+// ============================================================
+
 function updateBookingSummary() {
     const total = allBookings.length;
 
@@ -1057,10 +1061,16 @@ function updateBookingSummary() {
         booking => booking.booking_status === "Completed"
     ).length;
 
+    const cancelled = allBookings.filter(
+        booking => booking.booking_status === "Cancelled"
+    ).length;
+
+    // Update booking summary cards
     setText("bookingTotal", total);
     setText("bookingPending", pending);
     setText("bookingConfirmed", confirmed);
     setText("bookingCompleted", completed);
+    setText("bookingCancelled", cancelled);
 }
 
 function displayBookings(bookings) {

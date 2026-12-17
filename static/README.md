@@ -1,83 +1,163 @@
-
 # VELOCITY
 ## Vehicle Rental and Fleet Management System
 
-VELOCITY is a web-based vehicle rental and fleet management application developed using Python, Flask, SQLite, HTML, CSS, and JavaScript.
+### 1. Project Overview
 
-The system helps manage vehicles, customers, bookings, rental records, payments, and business analytics through a centralized dashboard.
+VELOCITY is a web-based Vehicle Rental and Fleet Management System developed using Python Flask, SQLite, HTML, CSS, and JavaScript. The application simplifies the management of vehicle rentals by providing a centralized platform for handling vehicles, customers, bookings, rental charges, payments, and business analytics.
 
----
+The system supports both two-wheelers and four-wheelers, making it suitable for managing a diverse rental fleet.
 
-## 1. Problem Statement
+### 2. Objectives
 
-Managing vehicle rentals manually can lead to booking conflicts, inaccurate rental calculations, difficulty tracking customer records, and inefficient fleet management.
+- To develop a centralized vehicle rental management platform.
+- To maintain vehicle and customer records efficiently.
+- To manage booking and rental operations.
+- To calculate rental charges and additional expenses.
+- To track payment statuses.
+- To provide fleet and revenue analytics.
+- To implement CRUD operations with validation.
+- To integrate the frontend with RESTful APIs.
 
-VELOCITY aims to simplify these operations through a centralized web application that provides structured data management, booking validation, rental calculations, and analytics.
+### 3. Technologies Used
 
-## 2. Objectives
-
-- Manage vehicle information efficiently.
-- Maintain customer records.
-- Create and manage vehicle bookings.
-- Validate booking dates and prevent overlapping bookings.
-- Calculate rental charges automatically.
-- Track additional charges and payment status.
-- Display important business statistics and analytics.
-- Provide an easy-to-use web interface.
-
-## 3. Technologies Used
-
-| Technology | Purpose |
+| Component | Technology |
 |---|---|
-| Python | Backend programming |
-| Flask | Web framework and REST API |
-| SQLite | Database management |
-| HTML5 | Frontend structure |
-| CSS3 | Frontend styling |
-| JavaScript | Frontend functionality |
-| Fetch API | Frontend-backend communication |
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python Flask |
+| Database | SQLite |
+| API Architecture | REST API |
+| Data Visualization | Chart.js |
+| Development Environment | Visual Studio Code |
+| Testing | Python API testing |
 
-## 4. Main Features
+### 4. System Modules
 
-### Vehicle Management
+#### 4.1 Dashboard
+Displays an overview of the system, including total vehicles, customers, bookings, revenue, fleet availability, and recent bookings.
+
+#### 4.2 Fleet Management
+Provides functionality to:
 - Add new vehicles.
-- View vehicle records.
-- Update vehicle details.
+- View vehicle details.
+- Update vehicle information.
 - Delete vehicle records.
-- Search vehicles.
+- Search and filter vehicles.
+- Manage two-wheelers and four-wheelers.
+- Track vehicle availability.
 
-### Customer Management
-- Register customers.
-- View customer details.
-- Update customer information.
-- Delete customer records.
-- Search customers.
+#### 4.3 Customer Management
+Maintains customer details such as name, phone number, email address, and driving license number. Supports customer registration, searching, updating, and deletion.
 
-### Booking Management
-- Create vehicle bookings.
+#### 4.4 Booking Management
+Allows users to:
+- Create bookings for available vehicles.
 - Select customers and vehicles.
-- Validate pickup and return dates.
-- Check overlapping bookings.
+- Specify pickup and return dates.
+- Calculate estimated booking amounts.
 - Confirm or cancel bookings.
-- Track booking status.
+- Update booking statuses.
 
-### Rental Management
-- Create rental records from confirmed bookings.
-- Calculate rental duration and base charges.
-- Add additional charges.
-- Calculate final rental amounts.
-- Update payment status.
+#### 4.5 Rental Management and Payments
+Manages rental records associated with confirmed bookings. The module calculates rental charges, supports additional charges, and tracks payment status as Pending or Paid.
 
-### Analytics Dashboard
-- Display total fleet size.
-- Display customer and booking statistics.
-- Show collected rental revenue.
-- Visualize monthly revenue.
-- Show fleet availability information.
-- Display booking status distribution.
-- Identify frequently rented vehicles.
+#### 4.6 Analytics and Business Intelligence
+Provides visual insights into:
+- Monthly rental revenue.
+- Fleet availability.
+- Booking status distribution.
+- Top-performing vehicles.
+- Two-wheeler and four-wheeler performance.
+- Category-wise rental and payment statistics.
 
-## 5. Project Structure
+### 5. Database Design
+
+The application uses an SQLite relational database.
+
+#### Vehicles
+Stores vehicle information.
+
+- vehicle_id – Primary Key
+- vehicle_name
+- brand
+- registration_number – Unique
+- vehicle_type
+- vehicle_category
+- price_per_day
+- availability
+- image_url
+
+#### Customers
+Stores customer information.
+
+- customer_id – Primary Key
+- customer_name
+- phone
+- email – Unique
+- license_number – Unique
+
+#### Bookings
+Stores vehicle booking information.
+
+- booking_id – Primary Key
+- customer_id – Foreign Key
+- vehicle_id – Foreign Key
+- pickup_date
+- return_date
+- booking_status
+- total_amount
+
+#### Rentals
+Stores rental and payment information.
+
+- rental_id – Primary Key
+- booking_id – Foreign Key and Unique
+- rental_days
+- price_per_day
+- additional_charges
+- total_charge
+- payment_status
+
+### 6. REST API Development
+
+The application uses REST APIs to connect the frontend and backend.
+
+| API Endpoint | Method | Description |
+|---|---|---|
+| `/api/vehicles` | GET | Retrieve vehicles |
+| `/api/vehicles` | POST | Add a vehicle |
+| `/api/vehicles/<id>` | GET | Retrieve vehicle details |
+| `/api/vehicles/<id>` | PUT | Update vehicle |
+| `/api/vehicles/<id>` | DELETE | Delete vehicle |
+| `/api/customers` | GET | Retrieve customers |
+| `/api/customers` | POST | Add a customer |
+| `/api/customers/<id>` | PUT | Update customer |
+| `/api/customers/<id>` | DELETE | Delete customer |
+| `/api/bookings` | GET | Retrieve bookings |
+| `/api/bookings` | POST | Create a booking |
+| `/api/bookings/<id>/status` | PUT | Update booking status |
+| `/api/rentals` | GET | Retrieve rental records |
+| `/api/rentals` | POST | Create a rental |
+| `/api/rentals/<id>/charges` | PUT | Update rental charges |
+| `/api/rentals/<id>/payment` | PUT | Update payment status |
+| `/api/dashboard/stats` | GET | Retrieve dashboard statistics |
+
+### 7. Validation and Error Handling
+
+The system implements validation to maintain data integrity.
+
+- Unique vehicle registration numbers.
+- Unique customer email addresses and license numbers.
+- Positive vehicle rental rates.
+- Valid pickup and return dates.
+- Return date must be after pickup date.
+- Booking requires a valid customer and vehicle.
+- Booking availability and overlapping date validation.
+- Rental creation restricted to eligible confirmed bookings.
+- Additional charges cannot be negative.
+- Booking status transitions are validated.
+- Appropriate HTTP error responses are returned.
+
+### 8. Project Structure
 
 ```text
 VELOCITY/
@@ -105,131 +185,73 @@ VELOCITY/
     └── images/
 ```
 
-## 6. Database Design
+### 9. Installation and Execution
 
-The application uses SQLite for persistent data storage.
-
-The main database tables are:
-
-1. **Vehicles** – Stores vehicle details, registration numbers, rental prices, and availability.
-2. **Customers** – Stores customer information and contact details.
-3. **Bookings** – Stores booking dates, customer references, vehicle references, and booking status.
-4. **Rentals** – Stores rental duration, additional charges, total charges, and payment status.
-
-Primary keys and foreign keys are used to maintain relationships between records. Validation constraints help maintain data consistency.
-
-## 7. Installation and Execution
-
-### Prerequisites
-
+#### Prerequisites
 - Python 3.x
 - Visual Studio Code
-- Web browser
+- Flask and required dependencies
 
-### Step 1: Open the project directory
+#### Steps
 
-```powershell
-cd "C:\Users\nanda\OneDrive\Desktop\VELOCITY"
-```
+1. Open the VELOCITY project folder in Visual Studio Code.
+2. Create and activate a Python virtual environment.
+3. Install the dependencies.
 
-### Step 2: Create a virtual environment
-
-```powershell
-python -m venv velocity_env
-```
-
-### Step 3: Activate the virtual environment
-
-```powershell
-.\velocity_env\Scripts\Activate.ps1
-```
-
-### Step 4: Install dependencies
-
-```powershell
+```bash
 pip install -r requirements.txt
 ```
 
-### Step 5: Initialize the database
+4. Run the Flask application.
 
-```powershell
-python database.py
-```
-
-### Step 6: Run the application
-
-```powershell
+```bash
 python app.py
 ```
 
-### Step 7: Open the application
+5. Open the application in a web browser.
 
-Visit:
-
-http://127.0.0.1:5000/
-
-## 8. API Endpoints
-
-The application provides REST API endpoints for managing the system.
-
-| Module | Endpoint | Method |
-|---|---|---|
-| Vehicles | `/api/vehicles` | GET, POST |
-| Vehicles | `/api/vehicles/<id>` | GET, PUT, DELETE |
-| Customers | `/api/customers` | GET, POST |
-| Customers | `/api/customers/<id>` | GET, PUT, DELETE |
-| Bookings | `/api/bookings` | GET, POST |
-| Bookings | `/api/bookings/<id>` | GET |
-| Bookings | `/api/bookings/<id>/status` | PUT |
-| Rentals | `/api/rentals` | GET, POST |
-| Rentals | `/api/rentals/<id>` | GET |
-| Rentals | `/api/rentals/<id>/charges` | PUT |
-| Rentals | `/api/rentals/<id>/payment` | PUT |
-| Dashboard | `/api/dashboard/stats` | GET |
-
-## 9. Validation and Testing
-
-The application includes validation for:
-
-- Duplicate vehicle registration numbers.
-- Duplicate customer email addresses and license numbers.
-- Invalid booking dates.
-- Overlapping bookings.
-- Invalid customer or vehicle references.
-- Booking status transitions.
-- Negative additional rental charges.
-- Invalid payment status values.
-- Duplicate rental creation for the same booking.
-
-The REST API functionality is tested using the `test_api.py` script.
-
-Run the tests using:
-
-```powershell
-python test_api.py
+```text
+http://127.0.0.1:5000
 ```
 
-## 10. Future Enhancements
+### 10. Testing
+
+The application is tested using API testing scripts and manual frontend validation.
+
+Testing includes:
+- Vehicle CRUD operations.
+- Customer CRUD operations.
+- Booking creation and status updates.
+- Rental creation and charge updates.
+- Payment status updates.
+- Input validation.
+- Duplicate record validation.
+- Invalid status transition validation.
+- Frontend and backend integration.
+- Dashboard and analytics functionality.
+
+### 11. Future Enhancements
 
 - Online payment gateway integration.
-- Customer login and administrator authentication.
 - Automated email and SMS notifications.
-- Vehicle maintenance scheduling.
-- Advanced revenue and business reports.
-- Booking invoice generation.
-- Improved vehicle availability automation.
+- PDF invoice generation.
+- User authentication and role-based access control.
+- Advanced vehicle availability scheduling.
+- GPS-based vehicle tracking.
 - Cloud deployment.
+- Automated rental reminders.
 
-## 11. Conclusion
+### 12. Conclusion
 
-VELOCITY provides a centralized solution for vehicle rental and fleet management. By combining a Flask backend, SQLite database, REST APIs, and an interactive frontend, the system simplifies vehicle management, customer records, booking operations, rental calculations, and analytics.
+VELOCITY provides an integrated solution for managing vehicle rental operations. The application combines fleet management, customer management, bookings, rentals, payment tracking, and analytics into a single web-based platform.
 
-The project demonstrates practical implementation of database management, backend development, frontend-backend integration, CRUD operations, REST API development, and software testing.
+The project demonstrates the practical implementation of Flask-based backend development, SQLite database management, REST API development, frontend-backend integration, CRUD operations, validation, and data visualization.
+
+VELOCITY helps improve operational efficiency, reduce manual record maintenance, and provide useful business insights for vehicle rental management.
 
 ---
 
 **Project Name:** VELOCITY  
 **Project Type:** Web-Based Vehicle Rental and Fleet Management System  
 **Backend:** Python Flask  
-**Database:** SQLite  
-**Frontend:** HTML, CSS, JavaScript
+**Database:** SQLite
